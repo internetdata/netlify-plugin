@@ -1,20 +1,22 @@
 import type { Config, Context } from '@netlify/edge-functions';
 
-import { createCore, type Core } from '@internetdata/internetdata/middleware';
+import { createCore, type Lookup } from '@internetdata/internetdata/middleware';
 
 import { cachedFetch, type Store } from '../../lib/cache.ts';
-import { createClient, onceEach } from '../../lib/client.ts';
+import { createClient, onceEach, resting } from '../../lib/client.ts';
 import { isAllowed, parseSettings, type Settings } from '../../lib/config.ts';
-import { RECORD_HEADER, headerValue, visitorRecord } from '../../lib/record.ts';
+import { RECORD_HEADER, headerValue, isRecordHeader, visitorRecord } from '../../lib/record.ts';
 import { refusal } from '../../lib/refusal.ts';
 import { judge } from '../../lib/rules.ts';
 
 const USER_AGENT = 'internetdata-netlify/1.0.0';
 
-// Every page and function, never a static file: a visitor refused the page gets nothing from its images.
 export const config: Config = {
     path: '/*',
-    excludedPattern: '\\.(?:avif|css|gif|ico|jpe?g|js|map|mp4|otf|png|svg|ttf|txt|webm|webp|woff2?|xml)$',
+    // Folders a framework keeps for its own built files. Any other path is checked, since one that only looks like a
+    // file, such as /blog/a.png, can be a page of yours.
+    excludedPath: ['/_next/static/*', '/_astro/*', '/_nuxt/*', '/_app/immutable/*'],
+    // Should Netlify be unable to run this at all, your site still answers, on the request as the visitor sent it.
     onError: 'bypass',
 };
 
@@ -22,8 +24,9 @@ const warn = onceEach((message) => console.warn(message));
 
 /** Looks the visitor up, refuses one your rules match, and hands the rest of your site what was found. */
 export default async function internetdata(request: Request, context: Context): Promise<Response | undefined> {
-    // Any copy of the header a visitor sent goes first, which is what lets your site trust it.
-    request.headers.delete(RECORD_HEADER);
+    for (const name of [...request.headers.keys()].filter(isRecordHeader)) {
+        request.headers.delete(name);
+    }
     try {
         return await check(request, context);
     } catch (err) {
@@ -34,12 +37,12 @@ export default async function internetdata(request: Request, context: Context): 
 }
 
 async function check(request: Request, context: Context): Promise<Response | undefined> {
-    const { settings, core } = runtime();
+    const { settings, lookUp } = runtime();
     const path = new URL(request.url).pathname;
-    if (settings === undefined || core === undefined || isAllowed(settings, context.ip, path)) {
+    if (settings === undefined || lookUp === undefined || isAllowed(settings, context.ip, path)) {
         return undefined;
     }
-    const lookup = await core.evaluate(context) ?? { blocked: false };
+    const lookup = await lookUp(context) ?? { blocked: false };
     const verdict = judge(lookup, settings, warn);
     if (verdict.matched) {
         console.log(JSON.stringify({
@@ -68,7 +71,7 @@ const region: Store = {
 
 interface Runtime {
     settings?: Settings;
-    core?: Core<Context>;
+    lookUp?: (context: Context) => Promise<Lookup | undefined>;
 }
 
 let kept: Runtime | undefined;
@@ -79,13 +82,11 @@ function runtime(): Runtime {
         const parsed = parseSettings(Netlify.env.toObject());
         if (parsed.ok) {
             const settings = parsed.settings;
-            const client = createClient(settings, USER_AGENT, cachedFetch(region, settings.apiKey, settings.cacheTtl, fetch));
-            kept = {
-                settings: settings,
-                core: createCore<Context>({
-                    client: client, timeoutMs: settings.timeoutMs, retries: 0,
-                }, (context) => context.ip),
-            };
+            const send = cachedFetch(region, settings.apiKey, settings.cacheTtl, fetch, warn);
+            const core = createCore<Context>({
+                client: createClient(settings, USER_AGENT, 10_000, send), timeoutMs: settings.timeoutMs, retries: 0,
+            }, (context) => context.ip);
+            kept = { settings: settings, lookUp: resting((context) => core.evaluate(context)) };
         } else {
             warn(`checking no one until these are fixed: ${parsed.problems.join('; ')}`);
             kept = {};

@@ -29,7 +29,7 @@ export default function prices(request: Request): Response {
 }
 ```
 
-It travels on the `x-internetdata` request header as JSON, to your functions and to any site you proxy to. The edge function deletes any copy a visitor sends, so your code can trust it.
+It travels on the `x-internetdata` request header as JSON, to your functions and to any site you proxy to. The edge function deletes any copy a visitor sends, so your code can trust it. The one exception is a deploy whose edge function can't run at all: Netlify then answers without it, on the request as the visitor sent it.
 
 ```json
 {"ip":"185.65.134.1","matched":true,"signals":["vpn"],"result":{"ip":"185.65.134.1","is_vpn":true,"location":{"country":"NL","city":"Amsterdam"},"asn":{"asn":39351,"name":"31173 Services AB"}}}
@@ -48,7 +48,7 @@ Out of the box no one is refused. Set these under **Project configuration** > **
 | `BLOCK_COUNTRIES` | | Countries to act on, as two-letter codes, such as `CU, IR, KP` |
 | `ALLOW_COUNTRIES` | | The only countries to let through; set this or `BLOCK_COUNTRIES` |
 | `BLOCK_ASNS` | | Networks to act on by AS number, such as `AS9009, AS14061` |
-| `BLOCK_COMPANIES` | | Companies to act on by domain or full name, such as `example.com, Example Hosting Inc` |
+| `BLOCK_COMPANIES` | | Companies to act on by domain or full name, separated by semicolons, such as `example.com; Example Hosting, Inc.` |
 | `ACTION` | `block` | `block` answers a visitor who matches with a `403`; `log` lets them through marked |
 | `ALLOW_IPS` | | Addresses and ranges never looked up, such as `203.0.113.7, 2001:db8::/32` |
 | `ALLOW_PATHS` | | Path prefixes never looked up, such as `/webhooks/, /api/health` |
@@ -79,7 +79,7 @@ On a paid plan, a crawler whose operator vouches for its address, such as Google
 
 ## Costs and failures
 
-Static files are never looked up. An address's answer is kept for an hour in Netlify's cache, which every copy of the edge function in a region shares until you deploy again. If the API doesn't answer within `TIMEOUT_MS`, or your quota is used up, the visitor goes through and the header says why, unless `FAIL_CLOSED` is `true`. A setting that's wrong stops the edge function checking anyone until it's fixed, and its log names it.
+An address's answer is kept for an hour in Netlify's cache, which every copy of the edge function in a region shares until you deploy again. The folders Next.js, Astro, Nuxt and SvelteKit build into are never looked up. To leave another folder of files alone, add it to `excludedPath` in the edge function, which then doesn't run for it. If the API doesn't answer within `TIMEOUT_MS`, or your quota is used up, the visitor goes through and the header says why, unless `FAIL_CLOSED` is `true`. A setting that's wrong stops the edge function checking anyone until it's fixed, and its log names it.
 
 ## What it sends
 

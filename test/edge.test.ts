@@ -116,6 +116,13 @@ describe('the edge function', () => {
         assert.equal((await visit(await deploy({ FAIL_CLOSED: 'true' }), VPN)).response?.status, 403);
     });
 
+    test('drops a forged header on every path, however the visitor spelled it', async () => {
+        const handler = await deploy({ ALLOW_PATHS: '/health' });
+        const request = new Request('https://example.com/health/a.png', { headers: { 'X_InternetData': '{}', 'x-internetdata': '{}' } });
+        await handler(request, { ip: VPN } as Context);
+        assert.deepEqual([...request.headers.keys()], []);
+    });
+
     test('looks no one up on an allowed address or path, or with a setting that is wrong', async () => {
         const handler = await deploy({ ALLOW_IPS: VPN, ALLOW_PATHS: '/health' });
         assert.deepEqual(await visit(handler, VPN, { 'x-internetdata': '{}' }), { response: undefined, record: undefined });

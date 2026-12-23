@@ -4,24 +4,30 @@ export interface Store {
     set(key: string, value: string, ttlS: number): Promise<void>;
 }
 
-// A lookup's path is the address alone.
+// A lookup's path is the address alone, an IPv6 one's colons encoded.
 const LOOKUP_PATH = /^\/([0-9A-Fa-f:.]+)$/;
 
 /**
  * A `fetch` for the client that keeps each answer in `store` for `ttlS` seconds, and never a failure. A key holds a
- * digest of the API key beside the address, so no answer outlives a change of key.
+ * digest of the API key beside the address, so no answer outlives a change of key. A store that fails costs a lookup its
+ * place in the cache and nothing else.
  */
-export function cachedFetch(store: Store, apiKey: string, ttlS: number, send: typeof fetch): typeof fetch {
+export function cachedFetch(
+    store: Store, apiKey: string, ttlS: number, send: typeof fetch, warn: (message: string) => void,
+): typeof fetch {
     let keyTag: string | undefined;
     return async (input, init) => {
         const request = new Request(input, init);
-        const address = LOOKUP_PATH.exec(new URL(request.url).pathname)?.[1];
+        const address = LOOKUP_PATH.exec(decodeURIComponent(new URL(request.url).pathname))?.[1];
         if (ttlS === 0 || request.method !== 'GET' || address === undefined) {
             return send(request);
         }
         keyTag ??= await digest(apiKey);
         const key = `internetdata/${keyTag}/${address}`;
-        const kept = await store.get(key);
+        const kept = await store.get(key).catch((err: unknown) => {
+            warn(`could not read the cache: ${String(err)}`);
+            return undefined;
+        });
         if (kept !== undefined) {
             return answer(kept);
         }
@@ -30,9 +36,22 @@ export function cachedFetch(store: Store, apiKey: string, ttlS: number, send: ty
             return response;
         }
         const body = await response.text();
-        await store.set(key, body, ttlS);
+        if (isWhole(body)) {
+            await store.set(key, body, ttlS).catch((err: unknown) => warn(`could not write the cache: ${String(err)}`));
+        }
         return answer(body);
     };
+}
+
+// A lookup's answer, not a proxy's page nor one cut short by a spent quota: kept, either would fail every lookup of
+// that address until it ran out.
+function isWhole(body: string): boolean {
+    try {
+        const read = JSON.parse(body) as { ip?: unknown; cap_reached?: unknown } | null;
+        return typeof read?.ip === 'string' && read.cap_reached !== true;
+    } catch {
+        return false;
+    }
 }
 
 function answer(body: string): Response {
