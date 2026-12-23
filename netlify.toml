@@ -1,0 +1,9 @@
+[build]
+  publish = "public"
+
+[functions]
+  node_bundler = "esbuild"
+
+# What the Deploy to Netlify button asks for. README.md, Settings, lists the optional ones.
+[template.environment]
+  INTERNETDATA_API_KEY = "Your InternetData API key, from app.internetdata.io: free, with no card"

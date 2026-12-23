@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InternetData on Netlify</title>
+<meta name="description" content="Every visitor looked up at the edge: their country, network, company and whether they come through a VPN, a proxy or Tor.">
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">Netlify + InternetData</p>
+<h1>Know who’s behind every request</h1>
+<p class="lede">An edge function looks each visitor up before your site answers. Your functions read the answer from a request header.</p>
+</header>
+<section class="card" id="visitor" aria-live="polite"><p class="note">Looking you up…</p></section>
+<section class="card">
+<h2>Read it in a function</h2>
+<pre tabindex="0"><code>const visitor = readVisitor(request.headers);
+
+visitor?.result?.location.country
+visitor?.result?.asn.name
+visitor?.signals</code></pre>
+<p class="links"><a href="https://docs.internetdata.io/integrations/netlify">Every setting</a><a href="https://app.internetdata.io">Your API key</a></p>
+</section>
+</main>
+<script type="module" src="/visitor.js"></script>
+</body>
+</html>
