@@ -31,7 +31,7 @@ function draw({ ip, matched, signals, error, result }) {
     ]);
     const list = el('ul', { className: 'signals' }, Object.entries(SIGNALS).map(([flag, name]) => {
         const state = result[flag] === undefined ? 'absent' : (result[flag] ? 'yes' : 'no');
-        const row = el('li', {}, [name, el('span', { className: 'state' }, [state === 'absent' ? 'paid plan' : state])]);
+        const row = el('li', {}, [name, el('span', { className: 'state' }, [state === 'absent' ? 'not in your plan' : state])]);
         row.dataset.state = state;
         return row;
     }));
@@ -42,7 +42,7 @@ function fact(name, value, missing = false) {
     const known = Boolean(value);
     return el('div', {}, [
         el('dt', {}, [name]),
-        el('dd', { className: known ? '' : 'unknown' }, [known ? value : (missing ? 'On a paid plan' : 'Not known')]),
+        el('dd', { className: known ? '' : 'unknown' }, [known ? value : (missing ? 'Not in your plan' : 'Not known')]),
     ]);
 }
 

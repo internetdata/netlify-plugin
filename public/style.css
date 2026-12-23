@@ -51,6 +51,10 @@ main {
     padding: clamp(40px, 9vw, 88px) max(20px, env(safe-area-inset-right)) 96px max(20px, env(safe-area-inset-left));
 }
 
+header {
+    margin-bottom: 40px;
+}
+
 h1, h2, h3, p, dl, dd, ul, pre {
     margin: 0;
     padding: 0;
