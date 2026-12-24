@@ -7,6 +7,7 @@ What each release changed for you, newest first. Each line is a commit's summary
 ### Fixes
 
 - Drop a visitor's own copy of the `X-InternetData` header when its name is spelled with a dot, which PHP reads as the same name ([`1b57149`](https://github.com/internetdata/netlify-plugin/commit/1b57149bb87b7b80b4f31a9893e3fab4b3cc4434))
+- Stop holding each new visitor for the whole time limit in an outage where the API answers with an error page, or with headers alone ([`c78607b`](https://github.com/internetdata/netlify-plugin/commit/c78607bfab99a4fc119b80792223f4df4445b5e9))
 
 ## 1.0.2 - 2026-12-24
 
