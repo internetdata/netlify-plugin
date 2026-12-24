@@ -9,7 +9,7 @@ import { RECORD_HEADER, headerValue, isRecordHeader, visitorRecord } from '../..
 import { refusal } from '../../lib/refusal.ts';
 import { judge } from '../../lib/rules.ts';
 
-const USER_AGENT = 'internetdata-netlify/1.0.0';
+const USER_AGENT = 'internetdata-netlify/1.0.1';
 
 export const config: Config = {
     path: '/*',
