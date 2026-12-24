@@ -82,11 +82,12 @@ function runtime(): Runtime {
         const parsed = parseSettings(Netlify.env.toObject());
         if (parsed.ok) {
             const settings = parsed.settings;
-            const send = cachedFetch(region, settings.apiKey, settings.cacheTtl, fetch, warn);
+            const send = cachedFetch(region, settings.apiKey, settings.cacheTtl, resting(fetch), warn);
             const core = createCore<Context>({
                 client: createClient(settings, USER_AGENT, 10_000, send), timeoutMs: settings.timeoutMs, retries: 0,
+                failClosed: settings.failClosed,
             }, (context) => context.ip);
-            kept = { settings: settings, lookUp: resting((context) => core.evaluate(context)) };
+            kept = { settings: settings, lookUp: (context) => core.evaluate(context) };
         } else {
             warn(`checking no one until these are fixed: ${parsed.problems.join('; ')}`);
             kept = {};
