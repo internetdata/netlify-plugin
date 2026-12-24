@@ -11,7 +11,7 @@ The official [InternetData](https://internetdata.io/?utm_source=readme&utm_mediu
 
 1. Create a free API key, with no card, in the [InternetData console](https://app.internetdata.io/?utm_source=readme&utm_medium=referral&utm_campaign=netlify-plugin).
 2. Click **Deploy to Netlify** above. Netlify copies this repository into your Git account, asks for the key and deploys the site.
-3. Open the site. Its page shows what the lookup says about you.
+3. Open the site. Its page shows what the lookup says about you. A new Netlify project often starts private, and then everyone but you gets Netlify's login page and a `401`: click **Make public** in the project to let visitors in.
 4. Replace `public/` with your own site, and keep `netlify/edge-functions/internetdata.ts` and `lib/`.
 
 To add it to a site you already have, copy `netlify/edge-functions/internetdata.ts` and `lib/` into its repository, run `npm install @internetdata/internetdata zod`, and add `INTERNETDATA_API_KEY` under **Project configuration** > **Environment variables**, with **Functions** among its scopes.
