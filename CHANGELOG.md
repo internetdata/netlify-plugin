@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.4 - 2026-12-26
+
+### Fixes
+
+- Drop a visitor's own copy of the `X-InternetData` header when its name holds any mark a web server reads as a dash, such as `~` ([`42c74e2`](https://github.com/internetdata/netlify-plugin/commit/42c74e24d8d2b5e11e5ccee2ca5f58a2139ca792))
+- Take SDK 3.9.0, and name an `INTERNETDATA_BASE_URL` with a login in it as a wrong setting ([`42c74e2`](https://github.com/internetdata/netlify-plugin/commit/42c74e24d8d2b5e11e5ccee2ca5f58a2139ca792)), ([`39b8d91`](https://github.com/internetdata/netlify-plugin/commit/39b8d916683866a406811063f4d5ab1104dc3cee))
+
 ## 1.0.3 - 2026-12-24
 
 ### Fixes
