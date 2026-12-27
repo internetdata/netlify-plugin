@@ -55,6 +55,7 @@ afterEach(() => {
 });
 
 let copies = 0;
+const later = () => undefined;
 
 // A copy of the edge function of its own, as a new isolate has.
 async function deploy(settings: Record<string, string> = {}): Promise<Handler> {
@@ -65,7 +66,7 @@ async function deploy(settings: Record<string, string> = {}): Promise<Handler> {
 
 async function visit(handler: Handler, ip: string, headers: Record<string, string> = {}, path = '/') {
     const request = new Request(`https://example.com${path}`, { headers: headers });
-    const response = await handler(request, { ip: ip } as Context);
+    const response = await handler(request, { ip: ip, waitUntil: later } as unknown as Context);
     const raw = request.headers.get('x-internetdata');
     return { response: response, record: raw === null ? undefined : JSON.parse(raw) as Answer };
 }
@@ -120,7 +121,7 @@ describe('the edge function', () => {
         const handler = await deploy({ ALLOW_PATHS: '/health' });
         const forged = { 'X_InternetData': '{}', 'X.InternetData': '{}', 'x-internetdata': '{}' };
         const request = new Request('https://example.com/health/a.png', { headers: forged });
-        await handler(request, { ip: VPN } as Context);
+        await handler(request, { ip: VPN, waitUntil: later } as unknown as Context);
         assert.deepEqual([...request.headers.keys()], []);
     });
 
@@ -134,6 +135,31 @@ describe('the edge function', () => {
         }
         assert.equal(calls.length, 0);
         assert.equal(logged.filter((line) => line.includes('BLOCK names "proxies"')).length, 1);
+    });
+
+    test('waits for no cache to take an answer, and asks it again after a minute', async (t) => {
+        // The clock the client's cache reads, which it reads anew once a millisecond has gone by.
+        const clock = performance.now.bind(performance);
+        let ahead = 0;
+        t.mock.method(performance, 'now', () => clock() + ahead);
+        Object.defineProperty(globalThis, 'caches', {
+            configurable: true,
+            value: { open: () => Promise.resolve({ match: () => Promise.resolve(undefined), put: () => new Promise(() => undefined) }) },
+        });
+        const handler = await deploy({ BLOCK: 'vpn' });
+        assert.equal((await visit(handler, VPN)).response?.status, 403);
+        await visit(handler, VPN);
+        assert.equal(calls.length, 1);
+        ahead = 60_001;
+        await new Promise((resolve) => setTimeout(resolve, 20));
+        await visit(handler, VPN);
+        assert.equal(calls.length, 2);
+        t.mock.reset();
+    });
+
+    test('checks every path, a framework\'s own folders included', async () => {
+        const module = await import(`../netlify/edge-functions/internetdata.ts?copy=${copies++}`) as { config: object };
+        assert.deepEqual(module.config, { path: '/*', onError: 'bypass' });
     });
 
     test('says once that a rule needs a field the plan leaves out', async () => {

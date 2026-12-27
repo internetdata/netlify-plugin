@@ -4,8 +4,8 @@ export interface Store {
     set(key: string, value: string, ttlS: number): Promise<void>;
 }
 
-// A lookup's path is the address alone, an IPv6 one's colons encoded.
-const LOOKUP_PATH = /^\/([0-9A-Fa-f:.]+)$/;
+// A lookup's path ends in the address, an IPv6 one's colons encoded. A base URL of yours can have a path before it.
+const LOOKUP_PATH = /\/([0-9A-Fa-f:.]+)$/;
 
 /**
  * A `fetch` for the client that keeps each answer in `store` for `ttlS` seconds, and never a failure. A key holds a

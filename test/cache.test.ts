@@ -50,6 +50,14 @@ describe('the cache', () => {
         assert.equal(sent, 2);
     });
 
+    test('keeps an answer from a base URL with a path of its own', async () => {
+        const store = memory();
+        for (let i = 0; i < 2; i++) {
+            await cached(store)('https://example.com/@us/api/185.65.134.1');
+        }
+        assert.deepEqual([sent, store.kept.size], [1, 1]);
+    });
+
     test('keeps no failure, nor an answer that is not one', async () => {
         const store = memory();
         for (const [text, code] of [['{"rc":"DOWN"}', 500], ['<html>', 200], ['{}', 200], ['null', 200], ['{"ip":"::1","cap_reached":true}', 200]] as const) {

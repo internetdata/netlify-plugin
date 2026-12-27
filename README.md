@@ -51,9 +51,9 @@ Out of the box no one is refused. Set these under **Project configuration** > **
 | `BLOCK_COMPANIES` | | Companies to act on by domain or full name, separated by semicolons, such as `example.com; Example Hosting, Inc.` |
 | `ACTION` | `block` | `block` answers a visitor who matches with a `403`; `log` lets them through marked |
 | `ALLOW_IPS` | | Addresses and ranges never looked up, such as `203.0.113.7, 2001:db8::/32` |
-| `ALLOW_PATHS` | | Path prefixes never looked up, such as `/webhooks/, /api/health`. A path with an encoded slash or dot in it is looked up all the same |
+| `ALLOW_PATHS` | | Path prefixes never looked up, such as `/webhooks/, /api/health`. A path that can step out of them, such as `/webhooks/..%2Fadmin`, is looked up all the same |
 | `BLOCK_MESSAGE` | | The sentence a refused visitor reads, in place of one naming what was found |
-| `FAIL_CLOSED` | `false` | `true` refuses visitors while the API can't be reached |
+| `FAIL_CLOSED` | `false` | `true` refuses visitors while the API can't be reached, and asks them to try again in a minute |
 | `FORWARD` | `true` | Whether the answer reaches your functions |
 | `TIMEOUT_MS` | `2500` | How long a lookup may hold a request before the visitor is let through |
 | `CACHE_TTL` | `3600` | How long an answer is kept, in seconds |
@@ -79,7 +79,11 @@ A crawler whose operator vouches for its address, such as Googlebot, is never re
 
 ## Costs and failures
 
-An address's answer is kept for an hour in Netlify's cache, which every copy of the edge function in a region shares until you deploy again. The folders Next.js, Astro, Nuxt and SvelteKit build into are never looked up. To leave another folder of files alone, add it to `excludedPath` in the edge function, which then doesn't run for it. If the API doesn't answer within `TIMEOUT_MS`, or your quota is used up, the visitor goes through and the header says why, unless `FAIL_CLOSED` is `true`. A setting that's wrong stops the edge function checking anyone until it's fixed, and its log names it.
+An address's answer is kept for an hour in Netlify's cache, which every copy of the edge function in a region shares until you deploy again. Every path is checked, your framework's built files too, since many sites answer a path they don't know with a page. To leave a folder of files alone, name it in `ALLOW_PATHS`.
+
+Netlify runs your framework's own edge functions before this one, so a page that one of them answers is never checked.
+
+If the API doesn't answer within `TIMEOUT_MS`, or your quota is used up, the visitor goes through and the header says why, unless `FAIL_CLOSED` is `true`. After a refused key or a used-up quota, the API is asked again every half minute. A setting that's wrong stops the edge function checking anyone until it's fixed, and its log names it.
 
 ## What it sends
 
