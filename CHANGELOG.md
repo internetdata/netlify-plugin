@@ -2,6 +2,14 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.5 - 2026-12-27
+
+### Fixes
+
+- Say in the log when `BLOCK_COMPANIES` reads names with only commas between them, such as `Example Inc, Acme Inc`, as one company. Put a semicolon between two ([`b924c68`](https://github.com/internetdata/netlify-plugin/commit/b924c680eee3407ac232b9925e6542e27abcc398))
+- Take an `INTERNETDATA_BASE_URL` with an `@` in its path, which was refused as a login ([`7236144`](https://github.com/internetdata/netlify-plugin/commit/7236144cb8ecccd27819110a80eb8f554d8fa345))
+- Take SDK 3.9.1, which recognizes four more crawlers ([`66f331f`](https://github.com/internetdata/netlify-plugin/commit/66f331f2135c627e17c7427ce8e9504de17e1061))
+
 ## 1.0.4 - 2026-12-26
 
 ### Fixes
