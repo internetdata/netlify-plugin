@@ -2,6 +2,20 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.6 - 2026-12-27
+
+### Fixes
+
+- Check every path. `/_astro/*`, `/_next/static/*`, `/_nuxt/*` and `/_app/immutable/*` were left out, and on a site that answers every path with its page a visitor you refuse got in there. Name a folder in `ALLOW_PATHS` to leave it alone ([`a48c765`](https://github.com/internetdata/netlify-plugin/commit/a48c7651b4ef6b1270668ab6afd7c16b3ff03a67))
+- Look up a path that can step out of `ALLOW_PATHS`, such as `/webhooks/..%252Fadmin`, which was taken for one under `/webhooks/`. A visitor you refuse could get in that way ([`a48c765`](https://github.com/internetdata/netlify-plugin/commit/a48c7651b4ef6b1270668ab6afd7c16b3ff03a67), [`eb13318`](https://github.com/internetdata/netlify-plugin/commit/eb1331800055674f9866744d5358293a5e9336a3))
+- Ask a visitor no answer came for to try again in a minute, where `FAIL_CLOSED` showed them your `BLOCK_MESSAGE` ([`a48c765`](https://github.com/internetdata/netlify-plugin/commit/a48c7651b4ef6b1270668ab6afd7c16b3ff03a67))
+- Stop holding each request for another refusal once your key is refused or your quota is used up. The API is asked again every half minute ([`a48c765`](https://github.com/internetdata/netlify-plugin/commit/a48c7651b4ef6b1270668ab6afd7c16b3ff03a67))
+- Use an answer for no longer than `CACHE_TTL` and a minute, where it could be twice `CACHE_TTL`, and don't hold the visitor while it's cached ([`a48c765`](https://github.com/internetdata/netlify-plugin/commit/a48c7651b4ef6b1270668ab6afd7c16b3ff03a67))
+- Send a lookup once more when its connection had closed while the platform kept the code paused ([`a48c765`](https://github.com/internetdata/netlify-plugin/commit/a48c7651b4ef6b1270668ab6afd7c16b3ff03a67))
+- Leave `/webhooks/group%2Fproject` alone with `ALLOW_PATHS=/webhooks/`, since it steps out of nothing ([`a48c765`](https://github.com/internetdata/netlify-plugin/commit/a48c7651b4ef6b1270668ab6afd7c16b3ff03a67))
+- Keep the `X-InternetData` header within 7,000 characters when a name in it is very long ([`a48c765`](https://github.com/internetdata/netlify-plugin/commit/a48c7651b4ef6b1270668ab6afd7c16b3ff03a67), [`eb13318`](https://github.com/internetdata/netlify-plugin/commit/eb1331800055674f9866744d5358293a5e9336a3))
+- Cache answers when `INTERNETDATA_BASE_URL` has a path ([`a48c765`](https://github.com/internetdata/netlify-plugin/commit/a48c7651b4ef6b1270668ab6afd7c16b3ff03a67))
+
 ## 1.0.5 - 2026-12-27
 
 ### Fixes
