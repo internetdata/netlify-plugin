@@ -2,6 +2,15 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.8 - 2026-12-28
+
+### Fixes
+
+- Look up every path that can step out of `ALLOW_PATHS`, whatever is written between or in place of its dots. `/webhooks/..%20x`, `/webhooks/%2%00e%2%00e%00x` and `/webhooks/%c0%ae%c0%ae/admin` got past, so a visitor you refuse could get in that way ([`4755f7e`](https://github.com/internetdata/netlify-plugin/commit/4755f7e6779ef0a59a73c3b59ceec3e25b6ad1a4), [`04b779d`](https://github.com/internetdata/netlify-plugin/commit/04b779d0a1c5508746fa3088246a194480496172))
+- Rest the lookups for half a minute when a gateway answers three in a row with a refusal page of its own. Each visitor waited for one ([`4755f7e`](https://github.com/internetdata/netlify-plugin/commit/4755f7e6779ef0a59a73c3b59ceec3e25b6ad1a4))
+- Say in the log when every lookup is answered as a bad request, as with a wrong `INTERNETDATA_BASE_URL`. Nobody was checked and nothing said so ([`04b779d`](https://github.com/internetdata/netlify-plugin/commit/04b779d0a1c5508746fa3088246a194480496172))
+- Take a company that ends in a legal form with dots, such as `Example Hosting, S.R.L`, in `BLOCK_COMPANIES`. It switched every check off ([`04b779d`](https://github.com/internetdata/netlify-plugin/commit/04b779d0a1c5508746fa3088246a194480496172))
+
 ## 1.0.7 - 2026-12-28
 
 ### Fixes
