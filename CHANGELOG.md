@@ -2,6 +2,16 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.10 - 2026-12-29
+
+### Fixes
+
+- Leave ordinary file names alone under `ALLOW_PATHS`. One with a full-width sign, a percent sign or an accent in an old encoding, such as `50％.pdf`, was looked up, and its visitor could be refused ([`7107df7`](https://github.com/internetdata/netlify-plugin/commit/7107df7c5d12207236671a3a8744fcb84eb9a45f), [`b9f1c9e`](https://github.com/internetdata/netlify-plugin/commit/b9f1c9e8d12c685b3a4b8d93d93dd486c0347c9c), [`afef983`](https://github.com/internetdata/netlify-plugin/commit/afef98346a5bec465c034bd4615f1f2eb0a41736))
+- Look up more paths that can step out of `ALLOW_PATHS`, such as `/webhooks/%ef%b8%b0/admin`, and any that is too long or too tangled to read through ([`7107df7`](https://github.com/internetdata/netlify-plugin/commit/7107df7c5d12207236671a3a8744fcb84eb9a45f), [`b9f1c9e`](https://github.com/internetdata/netlify-plugin/commit/b9f1c9e8d12c685b3a4b8d93d93dd486c0347c9c), [`afef983`](https://github.com/internetdata/netlify-plugin/commit/afef98346a5bec465c034bd4615f1f2eb0a41736))
+- Name an `INTERNETDATA_BASE_URL` with an `@` in its path as a wrong setting. The InternetData library refuses one from this version on, and every visitor would have been let through ([`b9f1c9e`](https://github.com/internetdata/netlify-plugin/commit/b9f1c9e8d12c685b3a4b8d93d93dd486c0347c9c))
+- Take `Example.com, S.R.L;` as one company in `BLOCK_COMPANIES`, as the semicolon after it says ([`b9f1c9e`](https://github.com/internetdata/netlify-plugin/commit/b9f1c9e8d12c685b3a4b8d93d93dd486c0347c9c), [`afef983`](https://github.com/internetdata/netlify-plugin/commit/afef98346a5bec465c034bd4615f1f2eb0a41736))
+- Take the InternetData library's 3.10.1, which recognizes three more crawlers ([`7107df7`](https://github.com/internetdata/netlify-plugin/commit/7107df7c5d12207236671a3a8744fcb84eb9a45f))
+
 ## 1.0.9 - 2026-12-28
 
 ### Fixes
