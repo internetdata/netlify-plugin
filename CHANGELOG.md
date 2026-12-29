@@ -2,6 +2,16 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.11 - 2026-12-29
+
+### Fixes
+
+- Read any path under `ALLOW_PATHS` in milliseconds. One request with a crafted path could keep the function busy until the platform stopped it ([`4e8bf1b`](https://github.com/internetdata/netlify-plugin/commit/4e8bf1bbe60f35c7f8be3c352659426e75b743e7), [`1866082`](https://github.com/internetdata/netlify-plugin/commit/1866082a109d33c842e2847ac694cf5f509db302))
+- Leave long ordinary paths alone under `ALLOW_PATHS`. One past 4096 characters was looked up, such as a signed token, and its visitor could be refused ([`4e8bf1b`](https://github.com/internetdata/netlify-plugin/commit/4e8bf1bbe60f35c7f8be3c352659426e75b743e7), [`1866082`](https://github.com/internetdata/netlify-plugin/commit/1866082a109d33c842e2847ac694cf5f509db302))
+- Look up more paths that can step out of `ALLOW_PATHS`, such as `/webhooks/%c0%c0%ae%c0%c0%ae/admin` ([`4e8bf1b`](https://github.com/internetdata/netlify-plugin/commit/4e8bf1bbe60f35c7f8be3c352659426e75b743e7), [`1866082`](https://github.com/internetdata/netlify-plugin/commit/1866082a109d33c842e2847ac694cf5f509db302))
+- Take an `INTERNETDATA_BASE_URL` with an `@` in its path wherever the InternetData library takes it. 1.0.10 called every one a wrong setting, and then checked nobody ([`1866082`](https://github.com/internetdata/netlify-plugin/commit/1866082a109d33c842e2847ac694cf5f509db302))
+- Take `s.as, example.com; example.net` in `BLOCK_COMPANIES` as the three domains it names ([`1866082`](https://github.com/internetdata/netlify-plugin/commit/1866082a109d33c842e2847ac694cf5f509db302))
+
 ## 1.0.10 - 2026-12-29
 
 ### Fixes
