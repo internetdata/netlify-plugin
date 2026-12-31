@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.13 - 2026-12-31
+
+### Fixes
+
+- Look up more paths that can step out of `ALLOW_PATHS`, such as `/webhooks/.%C2.%E9admin` and `/webhooks/%c0%ae%c0%ae%c0%c0admin` ([`c3f7e21`](https://github.com/internetdata/netlify-plugin/commit/c3f7e215511981037ba6cfaebf6c63311ffb47e0), [`587945c`](https://github.com/internetdata/netlify-plugin/commit/587945cd3db1b3a3436c45e38d1317009ce3295a))
+- Leave names such as `%8A.%8A.%8Akoda.pdf` alone under `ALLOW_PATHS`, where every initial is an accent in an old encoding ([`c3f7e21`](https://github.com/internetdata/netlify-plugin/commit/c3f7e215511981037ba6cfaebf6c63311ffb47e0))
+
 ## 1.0.12 - 2026-12-30
 
 ### Fixes
