@@ -118,11 +118,13 @@ describe('the edge function', () => {
     });
 
     test('drops a forged header on every path, however the visitor spelled it', async () => {
-        const handler = await deploy({ ALLOW_PATHS: '/health' });
+        const handler = await deploy({ ALLOW_PATHS: '/health', BLOCK: 'vpn' });
         const forged = { 'X_InternetData': '{}', 'X.InternetData': '{}', 'x-internetdata': '{}' };
         const request = new Request('https://example.com/health/a.png', { headers: forged });
         await handler(request, { ip: VPN, waitUntil: later } as unknown as Context);
         assert.deepEqual([...request.headers.keys()], []);
+        const routed = await visit(handler, VPN, { 'X-Rewrite-URL': '/status' }, '/health');
+        assert.equal(routed.response?.status, 403);
     });
 
     test('looks no one up on an allowed address or path, or with a setting that is wrong', async () => {

@@ -38,7 +38,8 @@ export default async function internetdata(request: Request, context: Context): 
 async function check(request: Request, context: Context): Promise<Response | undefined> {
     const { settings, lookUp } = runtime();
     const path = new URL(request.url).pathname;
-    if (settings === undefined || lookUp === undefined || isAllowed(settings, context.ip, request.url)) {
+    if (settings === undefined || lookUp === undefined
+        || isAllowed(settings, context.ip, request.url, request.headers.keys())) {
         return undefined;
     }
     const lookup = await lookUp(context) ?? { blocked: false };
