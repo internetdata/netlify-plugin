@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.15 - 2026-12-31
+
+### Fixes
+
+- Check visitors when the server can strip an allowed prefix using `X-Script-Name` ([`10292b0`](https://github.com/internetdata/netlify-plugin/commit/10292b02c2450bcaad5f5d94ccc1ccfadcf0f995))
+- Check the last part of an allowed prefix for a dot even when it is encoded, without looking up ordinary files deeper in that folder ([`10292b0`](https://github.com/internetdata/netlify-plugin/commit/10292b02c2450bcaad5f5d94ccc1ccfadcf0f995))
+
 ## 1.0.14 - 2026-12-31
 
 ### Fixes
