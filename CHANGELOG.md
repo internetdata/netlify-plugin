@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.14 - 2026-12-31
+
+### Fixes
+
+- Check the visitor when a header can send a request for an allowed path to a different page. An address you allowed still gets through ([`8fbb5ba`](https://github.com/internetdata/netlify-plugin/commit/8fbb5ba7e3284ce773806dbbdb4e0807aac6e6d4))
+- Check more paths that can leave an allowed directory and leave file names with a dot beside an emoji alone ([`8fbb5ba`](https://github.com/internetdata/netlify-plugin/commit/8fbb5ba7e3284ce773806dbbdb4e0807aac6e6d4))
+
 ## 1.0.13 - 2026-12-31
 
 ### Fixes
