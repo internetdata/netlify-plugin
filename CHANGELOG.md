@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.16 - 2027-01-01
+
+### Fixes
+
+- Check the visitor when an allowed prefix ends in a dot and the server can stop reading the path there. ([`187a842`](https://github.com/internetdata/netlify-plugin/commit/187a8422d4aad8082930ace1a0c2c9a7c89a3d5e))
+- File names that start with a dot and a space still match, even with a percent sign in the name ([`916fe52`](https://github.com/internetdata/netlify-plugin/commit/916fe5262f90afe88f81c173d986871ba45673f3))
+
 ## 1.0.15 - 2026-12-31
 
 ### Fixes
