@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.17 - 2027-01-02
+
+### Fixes
+
+- Check the visitor at a path such as `/assets../admin` when `/assets` is allowed. A server that puts a folder in the prefix's place could open a folder beside it with no check ([`7d91c10`](https://github.com/internetdata/netlify-plugin/commit/7d91c103616331b4ae76d3d7f5c3d5b6cf0546d9), [`d7f372e`](https://github.com/internetdata/netlify-plugin/commit/d7f372ebac1c4e85237950bec81c09acf580fbe1))
+- After an allowed prefix that ends in a dot, check the visitor where a server could stop reading the path behind a space or a stray byte too ([`7d91c10`](https://github.com/internetdata/netlify-plugin/commit/7d91c103616331b4ae76d3d7f5c3d5b6cf0546d9))
+
 ## 1.0.16 - 2027-01-01
 
 ### Fixes
