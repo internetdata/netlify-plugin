@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.18 - 2027-01-02
+
+### Fixes
+
+- Take `s.r.l`, `s.p.a` or `b.v` in lowercase behind a company's name in `BLOCK_COMPANIES`, as in `Example Hosting, s.r.l`. It was refused as a wrong setting, and then every visitor got in ([`f102959`](https://github.com/internetdata/netlify-plugin/commit/f1029593035ad41f59926d0de627891b5997dbf2))
+- Check the visitor at more spellings of a path out of `/assets`, such as `/assets/img..%E9/admin` and `/assets/img..%00x` ([`9fd1d24`](https://github.com/internetdata/netlify-plugin/commit/9fd1d24320c75529863040de4934f082419595e8))
+
 ## 1.0.17 - 2027-01-02
 
 ### Fixes
